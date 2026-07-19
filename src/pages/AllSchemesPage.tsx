@@ -13,7 +13,6 @@ export default function AllSchemesPage({ onNavigate }: AllSchemesPageProps) {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedScheme, setSelectedScheme] = useState<Scheme | null>(null);
 
   useEffect(() => {
@@ -42,21 +41,12 @@ export default function AllSchemesPage({ onNavigate }: AllSchemesPageProps) {
     if (searchQuery.trim()) {
       const query = searchQuery.toLowerCase();
       result = result.filter(s => 
-        s.scheme_name.toLowerCase().includes(query) || 
-        (s.category && s.category.some(c => c.toLowerCase().includes(query)))
-      );
-    }
-
-    if (selectedCategory !== 'All') {
-      result = result.filter(s => 
-        s.category && s.category.some(c => c.toLowerCase() === selectedCategory.toLowerCase())
+        s.scheme_name.toLowerCase().includes(query)
       );
     }
 
     setFilteredSchemes(result);
-  }, [searchQuery, selectedCategory, schemes]);
-
-  const categories = ['All', 'Agriculture', 'Education', 'Business', 'Housing', 'Health', 'Finance'];
+  }, [searchQuery, schemes]);
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -96,26 +86,10 @@ export default function AllSchemesPage({ onNavigate }: AllSchemesPageProps) {
             <input
               type="text"
               className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all shadow-sm text-sm"
-              placeholder="Search schemes by name or category..."
+              placeholder="Search schemes by name..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-2">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                  selectedCategory === category
-                    ? 'bg-green-600 text-white shadow-md'
-                    : 'bg-white text-gray-600 border border-gray-200 hover:bg-green-50 hover:text-green-700 hover:border-green-200'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
           </div>
         </div>
 
@@ -139,7 +113,7 @@ export default function AllSchemesPage({ onNavigate }: AllSchemesPageProps) {
               <Search className="h-8 w-8 text-gray-400" />
             </div>
             <h3 className="text-lg font-medium text-gray-900 mb-2">No schemes found</h3>
-            <p className="text-gray-500">Try adjusting your search or category filter.</p>
+            <p className="text-gray-500">Try adjusting your search.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

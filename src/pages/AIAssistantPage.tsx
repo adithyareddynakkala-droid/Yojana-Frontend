@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import {
   Building2, Sparkles, ArrowLeft, Send, Paperclip, Mic,
-  User, History, Tag, GraduationCap, Home, Briefcase, Wheat,
+  User, GraduationCap, Home, Briefcase, Wheat,
   CheckCircle2, FileText, ChevronRight, X
 } from 'lucide-react';
 import { extractProfile, getRecommendations, askYojana, compareSchemes, UserProfile, Scheme } from '../services/api';
@@ -39,19 +39,6 @@ interface Message {
 
 // Mocked schemes removed
 
-const suggestedCategories = [
-  { label: 'Education', icon: GraduationCap },
-  { label: 'Housing', icon: Home },
-  { label: 'Business', icon: Briefcase },
-  { label: 'Agriculture', icon: Wheat },
-];
-
-const recentSearches = [
-  'Scholarships for engineering students',
-  'Housing schemes in Telangana',
-  'Farmer income support',
-  'Small business loans',
-];
 
 export default function AIAssistantPage({ onNavigate }: AIAssistantPageProps) {
   const [messages, setMessages] = useState<Message[]>([
@@ -281,47 +268,7 @@ export default function AIAssistantPage({ onNavigate }: AIAssistantPageProps) {
             </div>
           </div>
 
-          {/* Recent Searches */}
-          <div>
-            <div className="flex items-center gap-2 mb-3">
-              <History size={16} className="text-green-600" />
-              <h3 className="text-sm font-semibold text-gray-900">Recent Searches</h3>
-            </div>
-            <div className="space-y-1.5">
-              {recentSearches.map((search) => (
-                <button
-                  key={search}
-                  onClick={() => setInput(search)}
-                  className="w-full text-left px-3 py-2 text-xs text-gray-600 hover:text-green-700 hover:bg-green-50 rounded-lg transition-colors truncate"
-                >
-                  {search}
-                </button>
-              ))}
-            </div>
-          </div>
 
-          {/* Suggested Categories */}
-          <div>
-            <div className="flex items-center gap-2 mb-3">
-              <Tag size={16} className="text-green-600" />
-              <h3 className="text-sm font-semibold text-gray-900">Suggested Categories</h3>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {suggestedCategories.map((cat) => {
-                const Icon = cat.icon;
-                return (
-                  <button
-                    key={cat.label}
-                    onClick={() => setInput(`Tell me about ${cat.label.toLowerCase()} schemes for me`)}
-                    className="flex items-center gap-2 px-3 py-2.5 bg-gray-50 hover:bg-green-50 border border-gray-100 hover:border-green-200 rounded-xl text-xs font-medium text-gray-700 hover:text-green-700 transition-all"
-                  >
-                    <Icon size={14} className="text-green-600" />
-                    {cat.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         </aside>
 
         {/* Main Chat Area */}
