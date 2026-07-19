@@ -59,6 +59,13 @@ export interface CompareResponse {
   message?: string;
 }
 
+export interface SchemesResponse {
+  success: boolean;
+  schemes?: Scheme[];
+  error?: string;
+  message?: string;
+}
+
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
 
 /**
@@ -77,6 +84,23 @@ export async function extractProfile(message: string): Promise<ExtractProfileRes
     return await response.json();
   } catch (error) {
     console.error('API Error (extractProfile):', error);
+    return {
+      success: false,
+      error: 'Network Error',
+      message: 'Failed to connect to the server. Please check if the backend is running.',
+    };
+  }
+}
+
+/**
+ * Gets all government schemes.
+ */
+export async function getAllSchemes(): Promise<SchemesResponse> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/schemes`);
+    return await response.json();
+  } catch (error) {
+    console.error('API Error (getAllSchemes):', error);
     return {
       success: false,
       error: 'Network Error',

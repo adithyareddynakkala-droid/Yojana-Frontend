@@ -2,10 +2,11 @@ import { ArrowRight, Play, CheckCircle2 } from 'lucide-react';
 import LaptopMockup from './LaptopMockup';
 interface HeroProps {
   onFindSchemes: () => void;
+  onExploreSchemes: () => void;
   onHowItWorks: () => void;
 }
 
-export default function Hero({ onFindSchemes, onHowItWorks }: HeroProps) {
+export default function Hero({ onFindSchemes, onExploreSchemes, onHowItWorks }: HeroProps) {
   return (
     <section className="relative overflow-hidden bg-gradient-hero pt-24 lg:pt-28 pb-16 lg:pb-24">
       {/* Decorative background blobs */}
@@ -44,6 +45,12 @@ export default function Hero({ onFindSchemes, onHowItWorks }: HeroProps) {
               >
                 Find My Schemes
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+              </button>
+              <button
+                onClick={onExploreSchemes}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-semibold text-green-700 bg-green-50 border border-green-200 rounded-xl shadow-sm hover:shadow-md hover:bg-green-100 transition-all duration-200 active:scale-95"
+              >
+                Explore All Schemes
               </button>
               <button
                 onClick={onHowItWorks}

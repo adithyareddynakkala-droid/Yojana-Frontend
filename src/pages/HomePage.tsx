@@ -22,7 +22,7 @@ export default function HomePage({ currentPage, onNavigate }: HomePageProps) {
     <div className="min-h-screen bg-white">
       <Navbar currentPage={currentPage} onNavigate={onNavigate} />
       <main>
-        <Hero onFindSchemes={() => onNavigate('assistant')} onHowItWorks={scrollToHowItWorks} />
+        <Hero onFindSchemes={() => onNavigate('assistant')} onExploreSchemes={() => onNavigate('all-schemes')} onHowItWorks={scrollToHowItWorks} />
         <Features />
         <HowItWorks />
         <About />
